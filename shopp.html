@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bungee&family=Caveat:wght@400..700&family=Pacifico&family=Permanent+Marker&family=Rye&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+
+<body>
+    <nav>
+     <h>TechShed</h>
+  <div class="nav-links" id="navLinks">
+    <a href="index4.html">Home<span></span></a>
+    <a href="abouttt.html">About Us<span></span></a>
+    <a href="shopp.html">Shop Now<span></span></a>
+    
+    </div>
+    <div class="burger" onclick="toggleMenu()">
+    <div></div>
+    <div></div>
+    <div></div>
+    </div>
+   </nav> 
+
+   <div class="container mt-5" >
+    <div class="row">
+      <div class="col-md-12">
+        <form onsubmit="filterData(event)">
+          <div class="row">
+             </form>
+            <div class="col-md-2 col12">
+              <div class="form-group">
+                <input type="text" placeholder="Keyword" id="keyword" class="form-control">
+              </div>
+            </div>
+            
+            <div class="col-md-2 col12">
+              <div class="form-group">
+                <select id="category" class="form-select"></select>
+              </div>
+            </div>
+           <div class="col-md-2 col12">
+              <div class="form-group">
+                <input type="text" placeholder="Brand" id="brand" class="form-control">
+              </div>
+            </div>
+            <div class="col-md-2 col12">
+              <div class="form-group">
+                <input type="text" placeholder="Rating" id="rating" class="form-control">
+              </div>
+            </div>
+            <div class="col-md-2 col12">
+              <div class="form-group">
+                <input type="text" placeholder="Price from" id="pricefrom" class="form-control">
+              </div>
+            </div>
+            <div class="col-md-2 col12">
+              <div class="form-group  btn-group">
+                <input type="text" placeholder="Price to" id="priceto" class="form-control ">
+                <input type="submit" class="btn btn-primary " value="Search">
+              </div>
+            </div>
+          </div>
+       
+      </div>
+    </div>
+    <div id="products" class="row g-20 mt-5">
+    <a href="paycheckk.html" class="btn2 btn2-warning">View Paycheck</a>
+
+    </div>
+   <script>
+    axios.get("https://api.everrest.educata.dev/shop/products/all?page_size=20")
+  .then(function(response) {
+    var productsContainer = document.getElementById("products");
+
+    response.data.products.forEach(function(product) {
+      var col = document.createElement("div");
+      col.className = "col-md-3";
+
+      var card = document.createElement("div");
+      card.className = "card";
+
+      var img = document.createElement("img");
+      img.src = product.thumbnail;
+      img.className = "card-img-top";
+      card.appendChild(img);
+
+      var cardBody = document.createElement("div");
+      cardBody.className = "card-body";
+
+      var h6 = document.createElement("h6");
+      h6.textContent = product.title;
+      h6.className="mt-3"
+
+      var description=document.createElement("p")
+      description.textContent=product.description
+
+    var price = document.createElement("h5");
+    price.className = "card-text";
+    price.innerHTML = `
+  <span style="color: green; font-weight: bold;">$${product.price.current} ${product.price.currency}</span>
+  <span style="text-decoration: line-through; color: gray; margin-left: 8px;">$${product.price.beforeDiscount}</span>
+  <span style="color: red; margin-left: 8px;">(${product.price.discountPercentage}% off)</span>
+`;
+var a=document.createElement("a")
+a.href="detail.html?product_id="+product._id
+a.className="btn btn-primary"
+a.textContent="See Details"
+     
+     var addToCart = document.createElement("button");
+addToCart.className = "btn btn-success";
+addToCart.textContent = "Add to Cart";
+addToCart.onclick = function () {
+  addToCartHandler(product);
+};
+
+
+
+    
+    
+
+      cardBody.appendChild(h6);
+      cardBody.appendChild(description);
+      card.appendChild(cardBody);
+      col.appendChild(card);
+      cardBody.appendChild(price);
+      cardBody.appendChild(a);
+      productsContainer.appendChild(col);
+      cardBody.appendChild(addToCart);
+    });
+  })
+  function addToCartHandler(product) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+
+  const exists = cart.find((p) => p._id === product._id);
+  if (!exists) {
+    cart.push({
+      _id: product._id,
+      title: product.title,
+      price: product.price.current,
+      currency: product.price.currency,
+    });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Product added to cart");
+  } else {
+    alert("Product is already in the cart");
+  }
+}
+
+
+
+
+
+    axios.get("https://api.everrest.educata.dev/shop/products/categories").then(function(response){
+      var select=document.getElementById("category")
+      response.data.forEach(function(category){
+        var option=document.createElement("option")
+        option.textContent=category.name;
+        option.value=category.id;
+
+        select.appendChild(option);
+      })
+    })
+   
+    
+  function filterData(event){
+   event.preventDefault()
+
+var productsContainer = document.getElementById("products");
+
+products.innerHTML=""
+
+
+
+  var keyword=document.getElementById("keyword").value
+  var category=document.getElementById("category").value
+  var brand=document.getElementById("brand").value
+  var rating=document.getElementById("rating").value
+  var priceFrom=document.getElementById("pricefrom").value
+  var priceTo=document.getElementById("priceto").value
+
+
+ const url = `https://api.everrest.educata.dev/shop/products/search?keywords=${keyword}&category_id=${category}&brand=${brand}&rating=${rating}&price_min=${priceFrom}&price_max=${priceTo}`;
+
+
+
+
+
+
+  axios.get(url)
+    .then(function(response) {
+      console.log(response.data);
+    })
+    .catch(function(error) {
+      console.error("Error:", error);
+    });
+  
+    
+    
+
+    var searcString=""
+    if(priceFrom=="") {
+      searcString= `https://api.everrest.educata.dev/shop/products/search?keywords=${keyword}&category_id=${category}&brand=${brand}&rating=${rating}&price_max=${priceTo}`;
+    }else if(priceTo==""){
+      searcString=`https://api.everrest.educata.dev/shop/products/search?keywords=${keyword}&category_id=${category}&brand=${brand}&rating=${rating}&price_min=${priceFrom}`
+    }else if(rating==""){
+    searcString=`https://api.everrest.educata.dev/shop/products/search?keywords=${keyword}&category_id=${category}&brand=${brand}&price_min=${priceFrom}&price_max=${priceTo}`;
+    }else if(brand==""){
+      searcString= `https://api.everrest.educata.dev/shop/products/search?keywords=${keyword}&category_id=${category}&rating=${rating}&price_min=${priceFrom}&price_max=${priceTo}`;
+    }else if(category==""){
+      searcString=`https://api.everrest.educata.dev/shop/products/search?keywords=${keyword}&brand=${brand}&rating=${rating}&price_min=${priceFrom}&price_max=${priceTo}`;
+    }else if(keyword==""){
+      searcString= `https://api.everrest.educata.dev/shop/products/search?category_id=${category}&brand=${brand}&rating=${rating}&price_min=${priceFrom}&price_max=${priceTo}`;
+    }
+    
+  }
+    
+
+
+
+
+  
+
+   
+   </script>
+   <style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    nav{
+      background-color: #000023;
+      height: 90px;
+    overflow: visible; 
+    display: flex;
+  justify-content: center; 
+  align-items: center;
+  
+       }
+    nav a{
+      text-decoration: none;
+      position: relative;
+      font-family:"Rye", serif ;
+      color: white;
+      padding: 6px 20px;
+      transition: .5s;
+      align-items: center;
+    }
+    nav a:hover{
+      color: #CE0B22;
+    }
+    nav a span{
+      position: absolute;
+      top: 110%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      border-bottom: 2px solid #CE0B22 ;
+      border-radius: 15px;
+      transform: scale(0) translateY(50px);
+      opacity: 0;
+      transition: .5s;
+    }
+    nav a:hover span{
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+     h{
+    font-family:"Rye", serif ;
+    color: gray;
+    font-size: larger;
+     position: absolute;
+     left: 90px;
+     width: 50px;
+     border-radius: 15px;
+     margin-right: 0; 
+  }
+  .btn2{
+    background-color: #CE0B22;
+    color: white;
+    text-decoration: none;
+    height: 40px;
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: larger;
+  }
+  
+  @media screen and (max-width: 932px) {
+     nav{
+    width: 100%;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0,0,35,0.95);
+    transition: right 0.5s ease;
+    z-index: 1000;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  nav a {
+    font-size: 24px;
+    padding: 15px 0;
+  }
+
+
+
+  .burger {
+   display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  position: absolute;
+  right: 20px;
+  top: 25px;
+  z-index: 1001;
+}
+.burger div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  transition: 0.3s;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+  }
+
+
+   </style>
+   <script>
+    function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+  }
+   </script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bungee&family=Caveat:wght@400..700&family=Pacifico&family=Permanent+Marker&family=Rye&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+     <h>TechShed</h>
+  <div class="nav-links" id="navLinks">
+    <a href="index4.html">Home<span></span></a>
+    <a href="abouttt.html">About Us<span></span></a>
+    <a href="shopp.html">Shop Now<span></span></a>
+    
+    </div>
+    <div class="burger" onclick="toggleMenu()">
+    <div></div>
+    <div></div>
+    <div></div>
+    </div>
+   </nav> 
+
+   <h2>About us</h2>
+   <p>N. Veras Electronics is a premier destination for ,<br>
+    technology enthusiasts, offering a diverse range of <br>
+    cutting-edge devices from smart TVs to high-performance <br>
+    gaming consoles. Our expert staff provides personalized <br>
+    customer service, guiding you through product comparisons<br>
+     and helping you choose the ideal accessories. We recently launched the</p>
+     <div class="banner-container">
+        <img src="https://static.wixstatic.com/media/11062b_76b5c291782f47d99ad3b3c918b4d7cf~mv2.jpg/v1/fill/w_599,h_840,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_76b5c291782f47d99ad3b3c918b4d7cf~mv2.jpg" class="banner-img">
+     <img src="https://static.wixstatic.com/media/11062b_73f8435aa01949e48a1e850388a03a57~mv2.jpg/v1/fill/w_1219,h_840,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_73f8435aa01949e48a1e850388a03a57~mv2.jpg"                                 class="banner-img2">
+    </div>
+    <p2>Stay connected with the latest in mobile technology.</p2>
+    <img class="img"  src="https://static.wixstatic.com/media/88aac0_4ab3736b1ed44506ab08ead80e845da1~mv2.png">
+    <p3>Smartphones</p3>
+    <p4>Explore our range of smartphones that blend style with<br> functionality, offering the best in tech for your everyday needs.</p4>
+    <img  class="img2"  src="https://static.wixstatic.com/media/88aac0_89563dd510a34d84830cfe6c99673f98~mv2.png"    >
+    <p5>Accessories</p5>
+    <p6>From protective cases to stylish accessories, we have<br>
+         everything you need to personalize and protect your devices.</p6>
+    <div class="footer">
+ <h7>Subscribe to Receive Our Latest Tech News</h7>
+  <form action="#" method="post">
+    <input type="email" name="email" placeholder="Email *" required>
+    
+    <label>
+      <input type="checkbox" name="subscribe" required>
+      Yes, subscribe me to your newsletter. *
+    </label>
+    
+    <input type="submit" value="Submit">
+  </form>
+</div>
+   <style>
+    .footer{
+  background-color:black;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px;
+      position: absolute;
+    
+      width: 100%;
+}
+h7 {
+      margin-bottom: 20px;
+    }
+    form {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input[type="email"], input[type="submit"] {
+      padding: 12px;
+      border: 1px solid white;
+      background-color: transparent;
+      color: white;
+      font-size: 16px;
+     
+    }
+
+    input[type="submit"] {
+      cursor: pointer;
+      background-color: #fff;
+      color: black;
+      font-weight: bold;
+      border: none;
+      transition: background 0.1s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #ddd;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+    .footer{
+        position: absolute;
+        top: 290%;
+    }
+    p3{
+         position: absolute;
+        top: 160%;
+        left: 60%;
+        font-family: "Permanent Marker", cursive;
+        font-size: 30px;
+        color: #CE0B22;
+    }
+    p5{
+         position: absolute;
+        top: 218%;
+        left: 10%;
+        font-family: "Permanent Marker", cursive;
+        font-size: 30px;
+        color: #CE0B22;
+    }
+    p4{
+         position: absolute;
+        top: 170%;
+        left: 60%;
+        font-family: "Caveat", cursive;
+        font-size: 20px;
+        color: #000023;
+    }
+    p6{
+         position: absolute;
+        top: 229%;
+        left: 10%;
+        font-family: "Caveat", cursive;
+        font-size: 20px;
+        color: #000023;
+    }
+    .img{
+        position:absolute ;
+        width: 50%;
+        top: 160%;
+    }
+    .img2{
+        position:absolute ;
+        width: 50%;
+        top: 219%;
+        left: 50%;
+    }
+    p2{
+        position: absolute;
+        top: 140%;
+        left: 24%;
+        font-family: "Permanent Marker", cursive;
+        font-size: 30px;
+        color: #CE0B22;
+    }
+    .banner-img{
+        position: absolute;
+        height: 100%;
+    }
+    .banner-img2{
+        position: absolute;
+        height: 100%;
+        left: 27%;
+        width: 73%;
+    }
+    .banner-container{
+        position: absolute;
+        width: 95%;
+        
+        top: 50%;
+        height: 80%;
+        left: 2.5%;
+    }
+    p{
+        position: absolute;
+        text-align: center;
+        left: 34.5%;
+        top: 23%;
+        font-family: "Caveat", cursive;
+        font-size: 20px;
+    }
+    h2{
+        font-family: "Pacifico", cursive;
+        font-size: 30px;
+        position: absolute;
+        left: 46%;
+    }
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    nav{
+      background-color: #000023;
+      height: 90px;
+    overflow: visible; 
+    display: flex;
+  justify-content: center; 
+  align-items: center;
+  
+       }
+    nav a{
+      text-decoration: none;
+      position: relative;
+      font-family:"Rye", serif ;
+      color: white;
+      padding: 6px 20px;
+      transition: .5s;
+      align-items: center;
+    }
+    nav a:hover{
+      color: #CE0B22;
+    }
+    nav a span{
+      position: absolute;
+      top: 110%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      border-bottom: 2px solid #CE0B22 ;
+      border-radius: 15px;
+      transform: scale(0) translateY(50px);
+      opacity: 0;
+      transition: .5s;
+    }
+    nav a:hover span{
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+     h{
+    font-family:"Rye", serif ;
+    color: gray;
+    font-size: larger;
+     position: absolute;
+     left: 90px;
+     width: 50px;
+     border-radius: 15px;
+     margin-right: 0; 
+  }
+  @media screen and (max-width: 932px) {
+     nav{
+    width: 100%;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0,0,35,0.95);
+    transition: right 0.5s ease;
+    z-index: 1000;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  nav a {
+    font-size: 24px;
+    padding: 15px 0;
+  }
+
+
+
+  .burger {
+   display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  position: absolute;
+  right: 20px;
+  top: 25px;
+  z-index: 1001;
+}
+.burger div {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  transition: 0.3s;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+ h2 {
+    position: static;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 24px;
+  }
+
+  p {
+    position: static;
+    text-align: center;
+    margin: 20px auto;
+    font-size: 18px;
+    padding: 0 10px;
+    max-width: 90%;
+    font-family: "Caveat", cursive;
+  }
+
+  .banner-container {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+  }
+
+  .banner-img,
+  .banner-img2 {
+    position: static;
+    width: 90%;
+    height: auto;
+  }
+  .banner-img2{
+    width: 90%;
+    left: 22px;
+    position: absolute;
+  }
+  .banner-img{
+    position: absolute;
+    top: 67%;
+    left: 22px;
+  }
+p2{
+    text-align: center;
+    margin-right: 22%;
+    top: 128%;
+    position: absolute;
+}
+p3{
+    left: 50%;
+    transform: translateX(-50%);
+    top: 154%;
+    position: absolute;
+}
+p5{
+    left: 50%;
+    transform: translateX(-50%);
+    top: 200%;
+    position: absolute;
+}
+.img{
+    position: absolute;
+    width: 95%;
+    transform: translateX(-50%);
+    left: 50%;
+}
+.img2{
+    position: absolute;
+    width: 95%;
+    transform: translateX(-50%);
+    left: 50%;
+    top: 206%;
+}
+p4{
+    text-align: center;
+    transform: translateX(-50%);
+    left: 51%;
+    margin-top: 31%;
+}
+p6{
+    text-align: center;
+    transform: translateX(-50%);
+    left: 51%;
+    margin-top: 5%;
+}
+form {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  input[type="email"],
+  input[type="submit"] {
+    width: 100%;
+    font-size: 14px;}
+    .footer {
+      top: 245%;
+    padding: 30px 20px;
+    position: absolute;
+    width: 95%;
+    text-align: center;
+    margin-left: 11px;
+  }
+
+  }
+
+
+ 
+
+   </style>
+   <script>
+    function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+  }
+   </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Bungee&family=Caveat:wght@400..700&family=Pacifico&family=Permanent+Marker&family=Rye&display=swap" rel="stylesheet">
+  <script>
+    function signin(event) {
+      event.preventDefault();
+
+      var email = document.getElementById("email");
+      var password = document.getElementById("password");
+
+      if (email.value === "") {
+        alert("შეიყვანეთ ელ. ფოსტა");
+        return;
+      }
+      if (password.value === "") {
+        alert("შეიყვანეთ პაროლი");
+        return;
+      }
+
+      var http = new XMLHttpRequest();
+
+      http.onreadystatechange = function () {
+        if (http.readyState === 4) {
+          if (http.status === 200 || http.status === 201) {
+            window.location.replace("index4.html");
+          } else if (http.status === 400 || http.status === 401) {
+            alert("მონაცემები არასწორია.");
+          } else {
+            console.error("შეცდომა:", http.status);
+          }
+        }
+      };
+
+      http.open("POST", "https://api.everrest.educata.dev/auth/sign_in", true);
+      http.setRequestHeader("Content-type", "application/json;charset=UTF-8");
+
+      const data = {
+        email: email.value,
+        password: password.value
+      };
+
+      http.send(JSON.stringify(data));
+    }
+  </script>
+</head>
+<body>
+    <style>
+        body {
+    font-family: "Bodoni Moda", serif;
+    background-color: #0a0f2c;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.card {
+    background-color: #060925;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 40px;
+    position: relative;
+    width: 400px;
+    min-height: 480px;
+}
+
+input.form-control {
+    background-color: rgb(230, 230, 230);
+    border: none;
+    padding: 12px 15px;
+    font-size: 14px;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 15px;
+    outline: none;
+    color: black;
+}
+
+.button {
+    background-color: #CE0B22;
+    color: white;
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 25px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color: #a7091b;
+}
+
+.form-group {
+    margin-top: 20px;
+}
+
+.toggle-container {
+    position: absolute;
+    top: 53%;
+    right: 3%;
+    left: 52%;
+    transform: translateY(-50%);
+    width: 340px;
+    height: 470px;
+    overflow: hidden;
+     border-radius: 130px 30px 30px 90px;
+    z-index: 1000;
+    background-color: #CE0B22;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    padding: 30px;
+    color: white;
+     transition: all 0.6s ease-in-out;
+}
+
+.toggle-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    padding: 0 30px;
+    text-align: center;
+    top: 0;
+    transform: translateX(0);
+    transition: all 0.6s ease-in-out;
+}
+
+.toggle-panel h2 {
+    margin-bottom: 100px;
+}
+
+.toggle-panel p {
+    font-size: 14px;
+    margin-bottom: 90px;
+}
+
+.toggle-panel button {
+    background-color: white;
+    color: #CE0B22;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggle-panel button:hover {
+    background-color: #f8d7da;
+}
+ 
+    </style>
+  <div class="container-fluid">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card mt-5">
+          <div class="card-body">
+            <form onsubmit="signin(event)">
+              <div class="form-group mb-3">
+                <input type="email" placeholder="Email" id="email" class="form-control">
+              </div>
+              <div class="form-group mb-3">
+                <input type="password" placeholder="Password" id="password" class="form-control">
+              </div>
+              <div class="form-group d-grid">
+                <input type="submit" value="Sign In" class="button">
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toggle-container">
+        <div class="toggle">
+            <div class="toggle-panel toggle-left">
+                <h2>Welcome Back!</h2>
+                <p>Enter your personal details to use all of site features</p>
+                
+            </div>
+  </div>
+</body>
+</html>
